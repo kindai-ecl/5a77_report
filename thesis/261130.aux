@@ -1,0 +1,123 @@
+\relax 
+\@writefile{toc}{\contentsline {section}{\numberline {1}序論}{1}{}\protected@file@percent }
+\newlabel{sec1}{{1}{1}{}{section.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}本研究の背景}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}対象とする作業工程}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.3}本研究の目的と学術的な問い}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.4}本書の構成}{3}{}\protected@file@percent }
+\citation{he2016resnet}
+\@writefile{toc}{\contentsline {section}{\numberline {2}関連技術・関連研究}{4}{}\protected@file@percent }
+\newlabel{sec2}{{2}{4}{}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}関連技術}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.1}音声認識と音声分類}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.2}ResNet}{4}{}\protected@file@percent }
+\citation{onnx}
+\citation{onnxruntime}
+\citation{m5cores3}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.3}合成音声とデータ拡張}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.4}ONNXおよびONNX Runtime}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.5}M5CoreS3}{5}{}\protected@file@percent }
+\citation{bluetooth}
+\citation{rfc6455}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.6}Bluetooth Low Energy}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.7}WebSocket通信}{6}{}\protected@file@percent }
+\citation{warden2018speech}
+\citation{piczak2015esc}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}関連研究}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.1}特定発話の検出に関する研究}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.2}環境音を利用した音響分類}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.3}本研究の位置付け}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}研究内容}{8}{}\protected@file@percent }
+\newlabel{sec3}{{3}{8}{}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}システム全体構成}{8}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces 提案システムの全体構成}}{8}{}\protected@file@percent }
+\newlabel{fig:system}{{1}{8}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}ハードウェア構成}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}BLEによる作業者の近接判定}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.1}BLEタグの検出}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.2}RSSIによる近接判定}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.3}BLE近接判定の切り替え}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}音声収集および録音制御}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.1}音声データの取得}{10}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces 音声データの形式}}{11}{}\protected@file@percent }
+\newlabel{tab:audioformat}{{1}{11}{}{table.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.2}音量に基づく録音開始判定}{11}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.3}録音終了判定}{11}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.4}プリロール処理}{12}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}マルチタスク処理}{12}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}サーバとの通信処理}{12}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces サーバが提供する主なAPI}}{13}{}\protected@file@percent }
+\newlabel{tab:api}{{2}{13}{}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.7}機械学習による作業発話分類}{13}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.7.1}分類モデルの構成}{13}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces 認識対象となる作業発話}}{13}{}\protected@file@percent }
+\newlabel{tab:classes}{{3}{13}{}{table.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.7.2}学習データ}{14}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.7.3}分類確率に基づく棄却処理}{14}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.8}作業状態に基づく記録制御}{15}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces 基本となる作業状態の遷移}}{15}{}\protected@file@percent }
+\newlabel{tab:state}{{4}{15}{}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.9}仮確定および自動確定処理}{15}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.10}作業ログの記録}{16}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces 作業ログの記録例}}{16}{}\protected@file@percent }
+\newlabel{tab:log}{{5}{16}{}{table.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.11}ログの保存形式}{17}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces ログの保存ファイル}}{17}{}\protected@file@percent }
+\newlabel{tab:logfiles}{{6}{17}{}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.12}利用ツール・開発環境}{17}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}結果・考察}{19}{}\protected@file@percent }
+\newlabel{sec4}{{4}{19}{}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}実験目的}{19}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}実験環境}{19}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}音声分類精度の評価}{19}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.1}実験方法}{19}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.2}予備実験結果}{20}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.3}実環境における評価結果}{20}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces 作業発話ごとの認識結果}}{21}{}\protected@file@percent }
+\newlabel{tab:accuracy}{{7}{21}{}{table.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces 作業発話分類の混同行列}}{21}{}\protected@file@percent }
+\newlabel{tab:confusion}{{8}{21}{}{table.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}環境騒音の影響に関する評価}{21}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.1}実験方法}{21}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.2}評価結果}{21}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces 環境騒音による認識性能の比較}}{22}{}\protected@file@percent }
+\newlabel{tab:noise}{{9}{22}{}{table.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}BLE近接判定の有効性評価}{22}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.5.1}実験方法}{22}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.5.2}評価結果}{22}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}作業状態および仮確定処理の評価}{22}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces BLE近接判定の有無による比較}}{23}{}\protected@file@percent }
+\newlabel{tab:ble}{{10}{23}{}{table.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}処理時間の評価}{23}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.7.1}測定方法}{23}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.7.2}評価結果}{24}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces 作業発話ごとの処理時間}}{24}{}\protected@file@percent }
+\newlabel{tab:latency}{{11}{24}{}{table.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.8}考察}{24}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.8.1}特定作業発話に限定した音声分類}{24}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.8.2}合成音声による学習の課題}{25}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.8.3}BLE近接判定の有効性と課題}{25}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.8.4}分類確率と作業状態による誤記録対策}{25}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.8.5}業務効率化への応用}{26}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}結論・今後の課題}{27}{}\protected@file@percent }
+\newlabel{sec5}{{5}{27}{}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}結論}{27}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}今後の課題}{27}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.1}実際の製造現場における評価}{27}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.2}実環境音声を利用した追加学習}{28}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.3}環境騒音に応じた録音制御}{28}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.4}BLE近接判定の安定化}{28}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.5}通信および長時間動作の安定化}{29}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.6}ログ管理および可視化機能の拡張}{29}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.7}業務効率化の定量的評価}{29}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{謝辞}{30}{}\protected@file@percent }
+\bibcite{he2016resnet}{1}
+\bibcite{warden2018speech}{2}
+\bibcite{piczak2015esc}{3}
+\bibcite{onnx}{4}
+\bibcite{onnxruntime}{5}
+\bibcite{m5cores3}{6}
+\bibcite{bluetooth}{7}
+\bibcite{rfc6455}{8}
+\@writefile{toc}{\contentsline {section}{参考文献}{31}{}\protected@file@percent }
+\gdef \@abspage@last{36}
