@@ -1,0 +1,235 @@
+\documentclass[a4paper,12pt,ja=standard,lualatex]{bxjsarticle}
+\usepackage{luatexja}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{listings}
+\usepackage{makecell}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{center}
+\vspace*{1cm}
+\large
+{\LARGE 卒業研究報告書}\\
+\vspace*{0.8cm}
+題目\\
+\vspace*{1cm}
+{\Huge{工場騒音化における音声分類を}}\\
+{\Huge{用いた作業実績記録システムの}}\\
+{\Huge{開発と評価}}\\
+\vspace{3mm}
+
+\vspace*{3cm}
+指導教員\\
+\vspace*{0.3cm}
+{\LARGE 森山 真光 准教授}\\
+\vspace*{3cm}
+報告者\\
+\vspace*{0.3cm}
+
+{23-1-211-0159}\\
+\vspace*{0.3cm}
+{\Huge 内山 敦也}\\
+\vspace*{0.5cm}
+近畿大学情報学部情報学科\\
+\vspace*{2cm}
+令和8年12月22日提出\\
+\end{center}
+
+\newpage
+\normalsize
+
+\clearpage
+\begin{center}
+{\bf \Large 概要}
+\end{center}
+
+本研究では、製造現場における作業記録の負担軽減を目的として、音声分類を用いた作業ログ自動記録システムを構築した。認識対象は加工開始、加工終了、段取り開始、段取り終了の4種類とし、M5CoreS3で取得した音声をサーバへ送信してResNetによる分類を行う。
+
+製造現場では工作機械の動作音や対象外の発話による誤検出が課題となる。そこで、分類スコアの閾値と同一クラスの連続判定回数に着目し、2種類の学習済みモデルについて実環境での検出性能を比較した。現時点の集計では、モデルBにおいて閾値0.65、2回連続判定の条件で対象発話190件中142件を正しく検出し、評価対象の環境音録音では誤検出が観測されなかった。これらの結果から、正しい発話の検出と誤検出の抑制の両立について検討する。
+
+\newpage
+\tableofcontents
+\newpage
+\setcounter{page}{1}
+\pagestyle{plain}
+
+\section{序論}\label{sec1}
+\subsection{研究背景}
+製造現場では、作業工程の開始・終了時刻を記録し、加工時間や段取り時間を把握することが生産管理において重要である。しかし、紙媒体や情報端末への手入力は作業の中断や記録漏れにつながる可能性がある。音声入力によって記録操作を簡略化できる一方、工作機械の動作音や周囲の会話が存在する環境では、対象外の音を作業発話として検出する問題が生じる。
+
+\subsection{研究目的}
+本研究では、近畿工業株式会社の製造現場を対象に、特定の作業発話を音声から直接分類し、工作機械の識別情報および時刻とともに記録するシステムを構築する。特に、作業ログの信頼性を確保するため、環境騒音下での誤検出を抑制しながら対象発話をどの程度検出できるかを明らかにする。モデルの違い、分類スコアの閾値、連続判定回数が検出性能に与える影響を評価する。
+
+\section{関連技術・関連研究}\label{sec2}
+\subsection{特定発話の音声分類}
+Keyword Spotting（KWS）は特定の単語や短い発話を検出する技術である。Warden\cite{warden2018speech}は短い音声コマンドを対象としたSpeech Commandsデータセットを公開している。本研究では文字列への変換を介さず、作業発話を直接分類する。
+
+\subsection{ResNetと推論処理}
+ResNet\cite{he2016resnet}はスキップ接続による残差学習を特徴とする深層学習モデルである。本研究では学習済みモデルをONNX\cite{onnx}形式で保存し、サーバ上でONNX Runtime\cite{onnxruntime}を用いて推論する。
+
+\subsection{騒音環境における音声分類}
+環境音分類用データセットとしてESC-50\cite{piczak2015esc}が存在する。対象発話と環境音を区別することは、連続音声から作業発話を検出する上で重要である。本研究では、実際の工作機械音を含む環境で検出性能を評価し、分類結果を作業ログとして利用する際の誤検出抑制に重点を置く。
+% TODO: Robust speech command recognition in challenging industrial environments (2024) の原文を確認し、手法・評価条件・本研究との差異と書誌情報を追加する。
+
+\section{提案システム}\label{sec3}
+\subsection{システム構成}
+工作機械付近に設置したM5CoreS3\cite{m5cores3}で音声を取得し、Wi-FiおよびWebSocket\cite{rfc6455}を介してサーバへ送信する。サーバでは音声分類と検出判定を行い、結果を端末に通知する。確定した結果は工作機械の識別情報と時刻とともに保存する。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.8cm,block/.style={draw,rounded corners,align=center,minimum width=9cm,minimum height=0.9cm}]
+\node[block](a){作業者：作業内容の発話};
+\node[block,below=of a](b){M5CoreS3：音声取得・入力制御};
+\node[block,below=of b](c){サーバ：音声分類・連続判定};
+\node[block,below=of c](d){仮確定・自動確定・取り消し};
+\node[block,below=of d](e){作業ログ：機械ID・作業内容・時刻};
+\draw[-{Stealth}](a)--(b);\draw[-{Stealth}](b)--(c);\draw[-{Stealth}](c)--(d);\draw[-{Stealth}](d)--(e);
+\end{tikzpicture}
+\caption{システムの全体構成}
+\end{figure}
+
+\subsection{音声取得と入力制御}
+音声は16 kHz、16 bit、モノラルPCMとして取得する。端末には音量に基づく入力制御と発話先頭の欠落を抑えるプリロール処理を実装した。また、BLE\cite{bluetooth}タグのRSSIに基づく近接判定を入力許可の補助情報として利用できる。近接判定は有効・無効を切り替えられる。BLEは話者本人を識別するものではなく、本研究の主要な性能評価は音声検出に置く。
+
+\subsection{音声分類モデル}
+記録対象は加工開始、加工終了、段取り開始、段取り終了の4種類である。提供されたサーバのモデル定義では、これらに機械音のみ、その他音、その他音声を加えた7クラスを出力する。入力は2.5秒（40000サンプル）の音声窓であり、既定では0.25秒間隔で判定する。合成音声を利用した学習済みモデルを基礎とし、実環境における性能を比較する。適合率の向上を目的としたモデルをA、先行して使用していたモデルをBと呼ぶ。
+% TODO: モデルA・Bそれぞれの学習データ数、拡張条件、モデル構造、学習条件を確定資料から追記する。
+
+\subsection{誤検出を抑制する判定処理}
+各音声窓におけるクラスの出力スコアを$p_k$とし、最大スコアのクラスを$\hat{k}=\arg\max_k p_k$とする。$\hat{k}$が対象発話であり、最大スコアが閾値$T$以上である場合を受理とする。同じ対象クラスの受理が連続して$N$回に達した場合を検出候補とする。連続判定によって一時的な高スコアによる検出を抑制する。サーバには再検出抑制時間、上位2クラスのスコア差、前後のその他音声スコアを利用する追加条件も実装されている。本評価では閾値と連続回数に着目する。
+
+\subsection{作業ログの記録}
+検出結果は仮確定として表示し、取り消しがなければ設定時間（既定5秒）の経過後に自動確定する。工作機械ごとに待機、加工中、段取り中の状態を管理し、状態と整合しない結果は確認を要する情報として扱う。記録には機械ID、作業内容、時刻などを含め、CSV形式で保存する。開始・終了時刻の差から各工程の所要時間を算出できる。
+
+\section{評価実験と考察}\label{sec4}
+\subsection{評価目的と方法}
+モデルA・Bについて、対象発話の検出性能と対象外音声による誤検出を比較する。静かな環境および工作機械の動作音が存在する環境で収集した音声を利用し、分類閾値と連続判定回数を変更する。発話の正解ラベルと検出イベントを対応付けて集計する。提供された評価用サーバには、音声のサンプル位置に検出イベントを対応付け、試行単位の結果を出力する処理が実装されている。
+
+\subsection{評価指標}
+正しく検出された対象発話数をTP、誤検出数をFP、見逃した対象発話数をFNとし、適合率$P$、再現率$R$、F1値を次式で定義する。
+\begin{align}
+P&=\frac{TP}{TP+FP},\\
+R&=\frac{TP}{TP+FN},\\
+F_1&=\frac{2PR}{P+R}.
+\end{align}
+対象発話を含まない録音については、録音時間$H$（時間）と誤検出数$FP_{\mathrm{noise}}$から、1時間当たりの誤検出数$FP_{\mathrm{noise}}/H$を求める。分母が0の場合は該当する指標を算出しない。検出段階の誤検出と最終的な誤記録は区別する。
+
+\subsection{実環境における評価結果}
+現時点で確認できる集計を表\ref{tab:result}に示す。
+\begin{table}[htbp]
+\centering
+\caption{モデルBの実機候補条件における検出結果}
+\label{tab:result}
+\begin{tabular}{lr}\hline
+項目 & 値\\\hline
+分類閾値 & 0.65\\
+連続判定回数 & 2\\
+対象発話数 & 190\\
+正検出数 & 142\\
+正しく検出されなかった発話数 & 48\\
+再現率 & 74.7\%\\
+環境音録音での誤検出数 & 0\\\hline
+\end{tabular}
+\end{table}
+モデルBの閾値0.65、2回連続判定では、対象発話190件のうち142件を正しく検出した。また、評価対象の環境音録音では誤検出が観測されなかった。F1値を優先した条件探索では、モデルBの閾値0.51、2回連続判定が最良であったという集計が得られている。
+% TODO: モデルA・Bの全条件別TP/FP/FN、F1、録音時間、発話別結果、被験者数、距離、騒音レベルを元データから追記する。
+
+\subsection{騒音とSN比による評価}
+騒音レベル（dBA）とSN比は異なる指標である。SN比は音声信号電力$P_s$と雑音電力$P_n$から$10\log_{10}(P_s/P_n)$として表す。現場での録音および収集した工作機械音を対象発話に重畳する評価を用いて、SN比と検出性能との関係を調べる。重畳評価では音声と雑音の区間および電力の算出方法を統一する必要がある。
+% TODO: SN比別の実測・重畳評価結果を追記する。現段階では結果を断定しない。
+
+\subsection{処理時間}
+発話開始から仮確定までの時間、および最終有音区間から仮確定までの時間を測定する。後者は音量判定に基づく推定であり、実際の発話終了時刻とは一致しない場合がある。モデルの推論時間と通信・音声窓・連続判定を含むシステムの応答時間を区別して評価する。
+% TODO: セッションの実測ログから条件別の中央値・平均・ばらつきを追記する。
+
+\subsection{考察}
+作業ログでは対象発話の見逃しだけでなく、発話していない作業内容が記録される誤検出も問題となる。閾値を高く設定すると誤検出の抑制が期待できる一方、正しい発話も棄却される可能性がある。今回の実機候補条件における再現率は74.7\%であり、見逃しの改善が必要である。環境音録音で誤検出が0件であったことは当該録音に限った結果であり、長時間運用時の誤検出が発生しないことを保証しない。また、適合率向上を目的としたモデルAが実環境で常に優れるとは限らず、同一の評価データおよび判定条件で比較する必要がある。
+
+\section{結論と今後の課題}\label{sec5}
+本研究では、製造現場を対象とした作業発話分類および作業ログ自動記録システムを構築し、実環境における検出性能を評価した。モデルBの閾値0.65、2回連続判定では対象発話190件中142件を正しく検出し、評価対象の環境音録音で誤検出は観測されなかった。一方、対象発話の見逃しが残っており、誤検出の抑制と再現率の両立が課題である。
+
+今後は、モデル間の比較、SN比別の性能評価、実環境音声を用いた追加学習の検討、および長時間の環境音による誤検出評価を進める。作業者の音声を収集する場合は、研究目的および保存方法を説明し、同意を得た上で実施する。また、実際の業務効率化の効果については従来の記録方法との比較が必要であり、本研究の検出性能の結果のみから定量的な業務効率化を断定することはできない。
+
+\newpage
+\section*{謝辞}
+\addcontentsline{toc}{section}{謝辞}
+
+本研究に取り組むにあたり、
+親身なご指導と温かいご鞭撻を賜りました
+指導教員の森山真光准教授に心より感謝申し上げます。
+
+また、本研究に関してご協力いただきました
+近畿工業株式会社の皆様に深く御礼申し上げます。
+
+最後に、日々の研究活動において
+貴重なご意見やご協力をいただきました
+研究室の皆様に感謝いたします。
+
+\newpage
+
+% ========================================
+% 参考文献
+% ========================================
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{参考文献}
+
+\bibitem{he2016resnet}
+Kaiming He, Xiangyu Zhang, Shaoqing Ren,
+and Jian Sun.
+Deep Residual Learning for Image Recognition.
+In {\it Proceedings of the IEEE Conference on
+Computer Vision and Pattern Recognition (CVPR)},
+pp. 770--778, 2016.
+
+\bibitem{warden2018speech}
+Pete Warden.
+Speech Commands: A Dataset for Limited-Vocabulary
+Speech Recognition.
+arXiv preprint arXiv:1804.03209, 2018.
+
+\bibitem{piczak2015esc}
+Karol J. Piczak.
+ESC: Dataset for Environmental Sound Classification.
+In {\it Proceedings of the 23rd ACM International
+Conference on Multimedia},
+pp. 1015--1018, 2015.
+
+\bibitem{onnx}
+Open Neural Network Exchange.
+ONNX.
+\url{https://onnx.ai/}
+
+\bibitem{onnxruntime}
+Microsoft.
+ONNX Runtime.
+\url{https://onnxruntime.ai/}
+
+\bibitem{m5cores3}
+M5Stack.
+CoreS3 Documentation.
+\url{https://docs.m5stack.com/en/core/CoreS3}
+
+\bibitem{bluetooth}
+Bluetooth SIG.
+Bluetooth Technology.
+\url{https://www.bluetooth.com/}
+
+\bibitem{rfc6455}
+Ian Fette and Alexey Melnikov.
+The WebSocket Protocol.
+RFC 6455, 2011.
+\url{https://www.rfc-editor.org/rfc/rfc6455}
+
+\end{thebibliography}
+
+\newpage
+
+
+
+\end{document}
